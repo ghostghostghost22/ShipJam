@@ -23,7 +23,7 @@ export function GalleryToolbar(props: GalleryToolbarProps) {
 	const { query, onQueryChange, sort, onSortChange, view, onViewChange } = props;
 	return (
 		<div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-			<div className="relative w-full lg:max-w-md">
+			<div className="relative w-full min-w-0 lg:w-auto lg:max-w-md lg:flex-1">
 				<Search
 					size={15}
 					aria-hidden="true"
@@ -69,7 +69,7 @@ export function GalleryToolbar(props: GalleryToolbarProps) {
 					))}
 				</Select>
 
-				<fieldset className="m-0 flex min-w-0 items-center rounded-lg border border-line bg-surface p-0.5">
+				<fieldset className="m-0 flex shrink-0 items-center rounded-lg border border-line bg-surface p-0.5">
 					<legend className="sr-only">Project layout</legend>
 					{(["grid", "list"] as const).map((mode) => {
 						const active = view === mode;

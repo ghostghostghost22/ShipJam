@@ -196,6 +196,117 @@ test("print center: tabs switch, print media hides chrome and paints a white pag
 	expectCleanErrors(errors);
 });
 
+test("organizer: roster actions, integrity labels and cycle select stay unclipped", async ({
+	page,
+}) => {
+	const errors = trackErrors(page);
+	// 1024px is where the roster used to sit in a squeezed two-column grid.
+	await page.setViewportSize({ width: 1024, height: 900 });
+	await page.goto(`${FLAGSHIP}/organizer`);
+	await switchRole(page, "Organizer");
+	await page.getByRole("tab", { name: "Judges & Invites", exact: true }).click();
+
+	const table = page.locator("table").first();
+	await expect(table).toBeVisible();
+	await expect
+		.poll(() =>
+			page.evaluate(() => {
+				const t = document.querySelector("table");
+				if (!t?.parentElement) return null;
+				const s = t.parentElement.getBoundingClientRect();
+				const buttons = [...t.querySelectorAll("tbody tr:first-child td:last-child button")];
+				const header = t.querySelector("thead th:last-child")?.getBoundingClientRect();
+				return {
+					actionsInside:
+						buttons.length > 0 &&
+						buttons.every((b) => {
+							const r = b.getBoundingClientRect();
+							return r.left >= s.left - 0.5 && r.right <= s.right + 0.5;
+						}) &&
+						(header?.right ?? Number.POSITIVE_INFINITY) <= s.right + 0.5,
+					pillSingleLine: buttons.every((b) => b.getBoundingClientRect().height <= 32),
+				};
+			}),
+		)
+		.toEqual({ actionsInside: true, pillSingleLine: true });
+
+	await page.getByRole("tab", { name: "Diagnostics", exact: true }).click();
+	const cycle = page.locator("#cycle-source");
+	await expect(cycle).toBeVisible();
+
+	const diagnostics = await page.evaluate(() => {
+		const summary = [...document.querySelectorAll("section")].find(
+			(s) => s.querySelector("h2")?.textContent === "Integrity summary",
+		);
+		const grid = summary?.querySelector("div.grid");
+		const labels = [...(grid?.querySelectorAll("p:first-child > span:last-child") ?? [])];
+		const labelFit = labels.map((el) => ({
+			text: el.textContent ?? "",
+			fits: el.scrollWidth <= el.clientWidth + 1,
+		}));
+
+		const select = document.querySelector<HTMLSelectElement>("#cycle-source");
+		const panel = select?.closest("section")?.getBoundingClientRect();
+		const sr = select?.getBoundingClientRect();
+		let selectFits = false;
+		if (select && sr && panel) {
+			const canvas = document.createElement("canvas").getContext("2d");
+			const cs = getComputedStyle(select);
+			if (canvas) {
+				canvas.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+				const optionText = select.options[select.selectedIndex]?.textContent ?? "";
+				// ~40px covers left padding, arrow area and right padding.
+				selectFits =
+					canvas.measureText(optionText).width + 40 <= sr.width &&
+					sr.left >= panel.left - 0.5 &&
+					sr.right <= panel.right + 0.5;
+			}
+		}
+		return { labelFit, selectFits };
+	});
+	expect(diagnostics.labelFit.length).toBeGreaterThanOrEqual(7);
+	expect(diagnostics.labelFit.filter((l) => !l.fits)).toEqual([]);
+	expect(diagnostics.selectFits, "cycle source select must show its full option text").toBe(true);
+	expectCleanErrors(errors);
+});
+
+test("tablet widths: header, gallery toolbar and demo note are not clipped", async ({ page }) => {
+	const errors = trackErrors(page);
+	for (const width of [768, 900, 1024]) {
+		await page.setViewportSize({ width, height: 900 });
+		await page.goto(`${FLAGSHIP}/organizer`);
+		await switchRole(page, "Organizer");
+		await expectNoHorizontalOverflow(page, `organizer header @${width}`);
+	}
+
+	await page.setViewportSize({ width: 1024, height: 900 });
+	await page.goto(FLAGSHIP);
+	await expectNoHorizontalOverflow(page, "gallery toolbar @1024");
+	const layout = page.getByRole("group", { name: "Project layout" });
+	await expect(layout).toBeVisible();
+	const layoutBox = await layout.evaluate((el) => {
+		const r = el.getBoundingClientRect();
+		return { width: r.width, right: r.right, viewport: window.innerWidth };
+	});
+	expect(layoutBox.width, "grid/list toggle must not collapse").toBeGreaterThanOrEqual(60);
+	expect(layoutBox.right).toBeLessThanOrEqual(layoutBox.viewport);
+
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto(FLAGSHIP);
+	await expect(page.getByRole("heading", { level: 1, name: "Northstar Hack 2026" })).toBeVisible();
+	const noteFit = await page.evaluate(() => {
+		const note = [...document.querySelectorAll("span")].find((s) =>
+			(s.textContent ?? "").includes("Changes save in this browser"),
+		);
+		return note
+			? { truncated: note.scrollWidth > note.clientWidth + 1, text: note.textContent }
+			: null;
+	});
+	expect(noteFit?.truncated, "demo note must not be truncated on mobile").toBe(false);
+	expect(noteFit?.text).toContain("session only");
+	expectCleanErrors(errors);
+});
+
 test("join deep link prefills a token and never redeems it on page load", async ({ page }) => {
 	const errors = trackErrors(page);
 	const redeemRequests: string[] = [];

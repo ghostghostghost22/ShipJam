@@ -4,7 +4,7 @@
  * Join / Sign in) plus an optional live-sync indicator slot on the right.
  * Horizontally scrollable on narrow screens; the page itself never overflows.
  */
-import type { ReactNode } from "react";
+import { type ReactNode, useCallback, useLayoutEffect, useRef } from "react";
 import {
 	type EventSection,
 	galleryPath,
@@ -50,15 +50,50 @@ export function SubNav({ slug, section, showJoin, live }: SubNavProps) {
 	];
 	if (showJoin) tabs.push({ key: "join", label: "Join / Sign in", href: joinPath(slug) });
 
+	const scrollerRef = useRef<HTMLDivElement>(null);
+	const activeRef = useRef<HTMLAnchorElement>(null);
+
+	// Keep the current section visible inside the horizontally scrollable strip
+	// (on narrow screens Vote/Results/Organizer/Join start off-screen otherwise).
+	const revealActive = useCallback(() => {
+		const scroller = scrollerRef.current;
+		const active = activeRef.current;
+		if (!scroller || !active) return;
+		const view = scroller.getBoundingClientRect();
+		const tab = active.getBoundingClientRect();
+		// Leave the strip alone while the active tab is already fully visible.
+		if (tab.left >= view.left - 1 && tab.right <= view.right + 1) return;
+		const offset = tab.left - view.left - (scroller.clientWidth - tab.width) / 2;
+		if (offset !== 0) scroller.scrollLeft += offset;
+	}, []);
+
+	useLayoutEffect(() => {
+		revealActive();
+		window.addEventListener("resize", revealActive);
+		// Tab widths can change once the self-hosted font swaps in.
+		let cancelled = false;
+		void document.fonts?.ready.then(() => {
+			if (!cancelled) revealActive();
+		});
+		return () => {
+			cancelled = true;
+			window.removeEventListener("resize", revealActive);
+		};
+	}, [revealActive, section, showJoin]);
+
 	return (
 		<nav aria-label="Event sections" className="border-b border-line bg-bg">
 			<div className="mx-auto flex max-w-7xl items-center gap-1 px-4 sm:px-6">
-				<div className="sj-scroll-x flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
+				<div
+					ref={scrollerRef}
+					className="sj-scroll-x flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
+				>
 					{tabs.map((tab) => {
 						const active = section === tab.key;
 						return (
 							<a
 								key={tab.key}
+								ref={active ? activeRef : undefined}
 								href={tab.href}
 								aria-current={active ? "page" : undefined}
 								onClick={(e) => {

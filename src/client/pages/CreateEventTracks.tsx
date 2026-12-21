@@ -34,7 +34,7 @@ export function CreateEventTracks({
 							value={t.color}
 							onChange={(e) => onChange(t.key, { color: e.target.value })}
 							className={cx(
-								"h-9 w-10 shrink-0 cursor-pointer rounded-lg border border-line-strong bg-surface p-1",
+								"order-1 h-9 w-10 shrink-0 cursor-pointer rounded-lg border border-line-strong bg-surface p-1 sm:order-none",
 								FOCUS_RING,
 							)}
 						/>
@@ -44,15 +44,17 @@ export function CreateEventTracks({
 							onChange={(e) => onChange(t.key, { name: e.target.value })}
 							placeholder="Track name"
 							maxLength={80}
-							className="min-w-0 flex-1 basis-40"
+							className="order-2 min-w-0 flex-1 basis-40 sm:order-none"
 						/>
+						{/* On narrow screens the sponsor takes its own full-width line and the
+						    remove button stays beside the name instead of being orphaned below. */}
 						<Input
 							aria-label={`Track ${i + 1} sponsor`}
 							value={t.sponsor}
 							onChange={(e) => onChange(t.key, { sponsor: e.target.value })}
 							placeholder="Sponsor (optional)"
 							maxLength={80}
-							className="min-w-0 flex-1 basis-32 sm:max-w-[11rem]"
+							className="order-4 min-w-0 basis-full sm:order-none sm:flex-1 sm:basis-32 sm:max-w-[11rem]"
 						/>
 						<button
 							type="button"
@@ -61,7 +63,7 @@ export function CreateEventTracks({
 							disabled={tracks.length <= MIN_TRACKS}
 							onClick={() => onRemove(t.key)}
 							className={cx(
-								"inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-faint hover:bg-alert-soft hover:text-alert disabled:pointer-events-none disabled:opacity-40",
+								"order-3 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-faint hover:bg-alert-soft hover:text-alert disabled:pointer-events-none disabled:opacity-40 sm:order-none",
 								FOCUS_RING,
 							)}
 						>

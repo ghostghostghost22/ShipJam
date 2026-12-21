@@ -26,7 +26,9 @@ export function Panel({
 					<h2 className="font-display text-base font-semibold text-ink">{title}</h2>
 					{description ? <p className="mt-0.5 text-xs text-muted">{description}</p> : null}
 				</div>
-				{actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
+				{actions ? (
+					<div className="flex max-w-full shrink-0 flex-wrap items-center gap-2">{actions}</div>
+				) : null}
 			</div>
 			{children}
 		</section>
@@ -36,7 +38,7 @@ export function Panel({
 export function KpiTile({ label, value, hint }: { label: string; value: string; hint?: string }) {
 	return (
 		<div className="rounded-lg border border-line bg-surface px-3 py-2">
-			<p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-faint">{label}</p>
+			<p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-faint">{label}</p>
 			<p className="mt-0.5 font-mono text-lg font-semibold leading-tight tabular-nums text-ink">
 				{value}
 				{hint ? <span className="ml-1 text-xs font-normal text-faint">{hint}</span> : null}

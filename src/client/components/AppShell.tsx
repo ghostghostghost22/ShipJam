@@ -19,7 +19,7 @@ import { ROLE_LABEL } from "../lib/uiTypes";
 import { DemoSandboxBar, LogoMark, PHASE_META, ShellFooter } from "./AppChrome";
 import { LiveIndicator } from "./LiveIndicator";
 import { SubNav, shouldShowJoinTab } from "./SubNav";
-import { Badge, Button, Select } from "./Ui";
+import { Badge, Button, cx, FOCUS_RING, Select } from "./Ui";
 
 export { PHASE_META };
 
@@ -96,14 +96,15 @@ export function AppShell(props: AppShellProps) {
 			{/* ── Sticky Header + Sub-nav ──────────────────────────────────── */}
 			<div className="sj-no-print sticky top-0 z-30">
 				<header className="border-b border-line bg-bg/90 backdrop-blur-md supports-[backdrop-filter]:bg-bg/80">
-					<div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-2 gap-y-1.5 px-4 py-2 sm:h-14 sm:flex-nowrap sm:gap-3 sm:px-6 sm:py-0">
+					{/* Wrap until lg: a single sm+ row overflows at 768–900px with the Organizer badge. */}
+					<div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-2 gap-y-1.5 px-4 py-2 sm:gap-3 sm:px-6 lg:h-14 lg:flex-nowrap lg:py-0">
 						<a
 							href="/"
 							onClick={(e) => {
 								e.preventDefault();
 								navigate("/");
 							}}
-							className="flex shrink-0 items-center gap-2 rounded-md text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+							className={cx("flex shrink-0 items-center gap-2 rounded-md text-ink", FOCUS_RING)}
 						>
 							<LogoMark />
 							<span className="font-display text-[17px] font-bold tracking-tight">ShipJam</span>
@@ -116,7 +117,7 @@ export function AppShell(props: AppShellProps) {
 								const slug = e.target.value;
 								if (slug && slug !== activeSlug) onSelectEvent(slug);
 							}}
-							className="h-8 min-w-0 max-w-[10.5rem] flex-1 basis-24 text-xs sm:max-w-[15rem] sm:flex-none sm:basis-auto sm:text-sm"
+							className="h-8 min-w-0 max-w-[10.5rem] flex-1 basis-24 text-xs sm:max-w-[17rem] sm:flex-none sm:basis-auto sm:text-sm"
 						>
 							{activeSlug === null ? <option value="">Select an event…</option> : null}
 							{activeSlug !== null && !hasActiveEventInList ? (
@@ -148,7 +149,10 @@ export function AppShell(props: AppShellProps) {
 								onClick={onToggleTheme}
 								aria-label={resolvedTheme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
 								title={resolvedTheme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-								className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors hover:bg-subtle hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+								className={cx(
+									"inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface text-muted transition-colors hover:bg-subtle hover:text-ink",
+									FOCUS_RING,
+								)}
 							>
 								{resolvedTheme === "dark" ? (
 									<Sun size={15} aria-hidden="true" />

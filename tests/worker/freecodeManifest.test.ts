@@ -310,8 +310,15 @@ describe("agent skills in .agents/skills", () => {
 		.map((entry) => entry.name)
 		.sort();
 
-	it("ships the three task skills", () => {
-		expect(folders).toEqual(["attach-d1", "audit-judging", "customize-event"]);
+	it("ships the three task skills plus the vendored design skills", () => {
+		expect(folders).toEqual([
+			"attach-d1",
+			"audit-judging",
+			"customize-event",
+			"design-slop",
+			"design-slop-cop",
+			"frontend-design",
+		]);
 	});
 
 	it("follows the freecode SKILL.md rules for every skill", () => {

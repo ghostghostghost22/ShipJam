@@ -146,9 +146,6 @@ export function TeamPortalPage(props: TeamPortalPageProps) {
 	return (
 		<div className="mx-auto max-w-3xl px-4 py-5 sm:px-6">
 			<header className="mb-4 min-w-0">
-				<p className="font-mono text-[11px] uppercase tracking-[0.14em] text-faint">
-					Team submission portal
-				</p>
 				<h1 className="font-display text-2xl font-bold tracking-tight break-words text-ink">
 					{event.name}
 				</h1>

@@ -5,7 +5,7 @@
  * grid snapping and keyboard nudging, and table-code edits saved through
  * `api.updateProjectTablePosition`. Works in Demo mode and against D1.
  */
-import { Loader2, MapPin } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { EventBundle, SessionInfo, ShipJamApi } from "../../core/api";
 import { ApiError } from "../../core/api";
@@ -210,10 +210,6 @@ export function FloorMapPage({
 		<div className="mx-auto max-w-7xl space-y-4 px-4 py-5 sm:px-6 sm:py-6">
 			<header className="min-w-0">
 				<div className="flex flex-wrap items-center gap-2">
-					<span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-faint">
-						<MapPin size={13} aria-hidden="true" />
-						Floor Map
-					</span>
 					<Badge tone="neutral">{event.name}</Badge>
 					<span className="font-mono text-[11px] text-faint">
 						{ROOM_WIDTH} × {ROOM_HEIGHT} room · {projects.length} tables · {judges.length} judges

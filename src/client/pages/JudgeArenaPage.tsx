@@ -191,9 +191,6 @@ export function JudgeArenaPage(props: JudgeArenaPageProps) {
 		<div className="mx-auto max-w-5xl px-4 py-5 sm:px-6">
 			<header className="mb-4 flex flex-wrap items-end justify-between gap-2">
 				<div className="min-w-0">
-					<p className="font-mono text-[11px] uppercase tracking-[0.14em] text-faint">
-						Pairwise judging arena
-					</p>
 					<h1 className="font-display text-2xl font-bold tracking-tight break-words text-ink">
 						{event.name}
 					</h1>

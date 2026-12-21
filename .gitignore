@@ -8,6 +8,8 @@ dist/
 coverage/
 test-results/
 playwright-report/
+.agents/skills/design-slop-cop/node_modules/
+uploads/
 .DS_Store
 Thumbs.db
 desktop.ini

@@ -60,7 +60,7 @@ export function SimControlsPanel(props: SimControlsPanelProps) {
 			<p className="mt-2 text-xs leading-relaxed text-muted">{meta.description}</p>
 
 			<div className="mt-3 rounded-lg border border-line bg-bg px-2.5 py-2">
-				<p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-faint">Seed</p>
+				<p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-faint">Seed</p>
 				<p className="mt-0.5 w-full whitespace-nowrap font-mono text-sm font-semibold tabular-nums text-ink">
 					{config.seed}
 				</p>
@@ -97,7 +97,7 @@ export function SimControlsPanel(props: SimControlsPanelProps) {
 							<div className="flex items-baseline justify-between gap-2">
 								<label htmlFor={id} className="text-xs font-medium text-ink">
 									{field.label}
-									<span className="ml-1.5 font-mono text-[10px] font-normal text-faint">{field.range}</span>
+									<span className="ml-1.5 font-mono text-[11px] font-normal text-faint">{field.range}</span>
 								</label>
 								<span className="font-mono text-xs font-semibold tabular-nums text-ink">
 									{formatSliderValue(field.key, value)}

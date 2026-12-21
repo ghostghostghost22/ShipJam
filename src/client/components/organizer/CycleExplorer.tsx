@@ -45,7 +45,7 @@ export function CycleExplorer({ report, judges, projects }: CycleExplorerProps) 
 			title="3-cycle transitivity explorer"
 			description="Rock-paper-scissors loops — A beat B, B beat C, C beat A. Pick the global majority-edge graph or one judge's own edges."
 			actions={
-				<div className="flex items-center gap-1.5">
+				<div className="flex w-full items-center gap-1.5 sm:w-auto">
 					<label htmlFor="cycle-source" className="sr-only">
 						Cycle source
 					</label>
@@ -53,7 +53,7 @@ export function CycleExplorer({ report, judges, projects }: CycleExplorerProps) 
 						id="cycle-source"
 						value={effective}
 						onChange={(e) => setSource(e.target.value)}
-						className="h-8 max-w-56 text-xs"
+						className="h-8 w-full min-w-0 text-xs sm:w-auto"
 					>
 						<option value={GLOBAL}>
 							Global majority edges — {report.globalCycles.totalCount} cycles
@@ -95,7 +95,7 @@ export function CycleExplorer({ report, judges, projects }: CycleExplorerProps) 
 							className="rounded-lg border border-line bg-surface px-3 py-2.5"
 						>
 							<div className="flex flex-wrap items-start gap-x-2 gap-y-1">
-								<span className="mt-0.5 inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-warn-soft px-1 font-mono text-[10px] font-semibold text-warn">
+								<span className="mt-0.5 inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-warn-soft px-1 font-mono text-[11px] font-semibold text-warn">
 									{index + 1}
 								</span>
 								<div className="min-w-0 flex-1">
@@ -122,7 +122,7 @@ export function CycleExplorer({ report, judges, projects }: CycleExplorerProps) 
 											})}
 										</p>
 									)}
-									<p className="mt-1 font-mono text-[10px] text-faint">{sample.join(" → ")}</p>
+									<p className="mt-1 font-mono text-[11px] text-faint">{sample.join(" → ")}</p>
 								</div>
 							</div>
 						</li>

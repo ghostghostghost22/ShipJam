@@ -47,8 +47,7 @@ export function JoinPage({
 	return (
 		<div className="mx-auto w-full max-w-lg px-4 py-6 sm:px-6 sm:py-10">
 			<header className="mb-5 text-center">
-				<p className="font-mono text-[11px] uppercase tracking-[0.14em] text-faint">Join / Sign in</p>
-				<h1 className="mt-0.5 font-display text-2xl font-bold tracking-tight break-words text-ink">
+				<h1 className="font-display text-2xl font-bold tracking-tight break-words text-ink">
 					{event.name}
 				</h1>
 				<p className="mt-1 text-sm text-muted">

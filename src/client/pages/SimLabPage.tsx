@@ -3,7 +3,7 @@
  * core `runSimulation` in the browser (zero server calls, debounced ~80 ms),
  * reports the measured runtime and compares Bradley-Terry with raw 1–5 stars.
  */
-import { FlaskConical, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import type { EventBundle } from "../../core/api";
 import { runSimulation, SIMULATION_PRESETS } from "../../core/simulation";
@@ -99,7 +99,7 @@ function DeltaTile({
 }) {
 	return (
 		<div className="flex h-full min-w-0 flex-col justify-between gap-1 rounded-xl border border-line bg-surface px-3 py-2.5">
-			<p className="truncate text-[10px] font-semibold uppercase tracking-[0.1em] text-faint">
+			<p className="truncate text-[11px] font-semibold uppercase tracking-[0.08em] text-faint">
 				{label}
 			</p>
 			<p
@@ -185,10 +185,6 @@ export function SimLabPage({ bundle }: SimLabPageProps) {
 		<div className="mx-auto max-w-6xl space-y-4 px-4 py-5 sm:px-6 sm:py-6">
 			<header className="min-w-0">
 				<div className="flex flex-wrap items-center gap-2">
-					<span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-faint">
-						<FlaskConical size={13} aria-hidden="true" />
-						Sim Lab
-					</span>
 					<Badge tone="neutral">Runs locally · no server calls</Badge>
 					<Badge tone={customized ? "info" : "accent"}>
 						{customized ? "Custom sliders" : `${PRESET_META[presetName].label} preset`}

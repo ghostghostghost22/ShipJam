@@ -79,8 +79,10 @@ export function OrganizerJudgesTab({
 				/>
 			) : null}
 
-			<div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-start">
-				<div className="order-2 min-w-0 lg:order-1">
+			{/* Two columns only from xl: the roster table needs ~644px, and at lg it
+			    only got ~668px total before padding — clipping the Actions column. */}
+			<div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] xl:items-start">
+				<div className="order-2 min-w-0 xl:order-1">
 					<Panel
 						title="Judges"
 						description="Track scope, pair cap, private conflict-of-interest tags and check-in status."
@@ -114,7 +116,7 @@ export function OrganizerJudgesTab({
 					</Panel>
 				</div>
 
-				<div className="order-1 min-w-0 lg:order-2">
+				<div className="order-1 min-w-0 xl:order-2">
 					<InviteForm
 						slug={slug}
 						api={api}

@@ -28,12 +28,12 @@ function SummaryTile({
 }) {
 	return (
 		<div className="rounded-lg border border-line bg-surface px-2.5 py-2">
-			<p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-faint">
+			<p className="flex items-start gap-1.5 text-[11px] font-semibold uppercase leading-snug tracking-[0.02em] text-faint">
 				<span
 					aria-hidden="true"
-					className={cx("inline-block h-1.5 w-1.5 shrink-0 rounded-full", DOT_TONE[tone])}
+					className={cx("mt-1 inline-block h-1.5 w-1.5 shrink-0 rounded-full", DOT_TONE[tone])}
 				/>
-				<span className="truncate">{label}</span>
+				<span className="min-w-0">{label}</span>
 			</p>
 			<p className="mt-0.5 font-mono text-lg font-semibold leading-tight tabular-nums text-ink">
 				{value}

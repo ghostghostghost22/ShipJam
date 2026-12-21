@@ -39,7 +39,9 @@ function BookmarkButton({
 				onToggle();
 			}}
 			className={cx(
-				"relative z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border shadow-sm backdrop-blur-sm transition-colors",
+				// No `relative` here: grid cards pass `absolute`, and Tailwind emits
+				// `relative` after `absolute` so it would win regardless of class order.
+				"z-10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border shadow-sm backdrop-blur-sm transition-colors",
 				bookmarked
 					? "border-accent/40 bg-accent-soft text-accent"
 					: "border-line-strong/70 bg-surface/95 text-muted hover:bg-surface hover:text-ink",

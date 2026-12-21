@@ -38,7 +38,7 @@ export function CheckedInButton({
 			aria-pressed={checked}
 			onClick={onToggle}
 			className={cx(
-				"inline-flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium transition-colors disabled:pointer-events-none disabled:opacity-60",
+				"inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 text-xs font-medium transition-colors disabled:pointer-events-none disabled:opacity-60",
 				checked
 					? "border-ok/30 bg-ok-soft text-ok hover:border-ok/60"
 					: "border-line-strong bg-surface text-muted hover:text-ink",
@@ -143,7 +143,7 @@ export function JudgeRoster({ slug, api, judges, tracks, onChanged, pushToast }:
 		<div>
 			{/* Desktop table */}
 			<div className="sj-scroll-x hidden overflow-x-auto rounded-lg border border-line md:block">
-				<table className="w-full min-w-[46rem] border-collapse text-sm">
+				<table className="w-full border-collapse text-sm">
 					<caption className="sr-only">
 						Judges with track scope, pair cap, private conflict-of-interest tags and check-in status.
 					</caption>

@@ -157,8 +157,7 @@ export function AudienceVotePage({
 		<div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-5 sm:px-6 sm:py-7">
 			<header className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
 				<div className="min-w-0">
-					<p className="font-mono text-[11px] uppercase tracking-[0.14em] text-faint">Audience Choice</p>
-					<h1 className="mt-0.5 font-display text-2xl font-bold tracking-tight text-ink">
+					<h1 className="font-display text-2xl font-bold tracking-tight text-ink">
 						Audience Choice voting
 					</h1>
 					<p className="mt-1 text-sm text-muted">

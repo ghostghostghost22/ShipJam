@@ -124,7 +124,7 @@ function InspectorDetails({
 					<div className="flex items-center justify-between gap-2">
 						<label
 							htmlFor="floor-inspector-table-code"
-							className="text-[10px] font-semibold uppercase tracking-[0.1em] text-faint"
+							className="text-[11px] font-semibold uppercase tracking-[0.08em] text-faint"
 						>
 							Table code
 						</label>

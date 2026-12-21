@@ -36,10 +36,6 @@ export function PrintCenterPage(props: PrintCenterPageProps) {
 		<div className="sj-print-root mx-auto max-w-6xl space-y-4 px-4 py-5 sm:px-6 sm:py-6">
 			<header className="min-w-0">
 				<div className="flex flex-wrap items-center gap-2">
-					<span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-faint">
-						<Printer size={13} aria-hidden="true" />
-						Print Center
-					</span>
 					<Badge tone="neutral">{bundle.event.name}</Badge>
 					{isOrganizer ? <Badge tone="accent">Organizer preview</Badge> : null}
 				</div>

@@ -20,7 +20,7 @@ import {
 function KpiTile({ label, value, hint }: { label: string; value: string; hint?: string }) {
 	return (
 		<div className="flex h-full min-w-0 flex-col justify-between gap-1 rounded-lg border border-line bg-bg px-3 py-2">
-			<p className="truncate text-[10px] font-semibold uppercase leading-4 tracking-[0.1em] text-faint">
+			<p className="truncate text-[11px] font-semibold uppercase leading-4 tracking-[0.08em] text-faint">
 				{label}
 			</p>
 			<p className="font-mono text-lg font-semibold leading-tight tabular-nums text-ink">
@@ -93,18 +93,15 @@ export function ExpoGalleryPage(props: ExpoGalleryPageProps) {
 			<section className="border-b border-line bg-surface">
 				<div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 sm:px-6 sm:py-5 lg:flex-row lg:items-end lg:justify-between">
 					<div className="min-w-0 max-w-2xl">
-						<div className="mb-1.5 flex flex-wrap items-center gap-2">
-							<span className="font-mono text-[11px] uppercase tracking-[0.12em] text-faint">
-								/{event.slug}
-							</span>
+						<div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+							<h1
+								className="font-display font-bold leading-[1.08] tracking-tight text-ink"
+								style={{ fontSize: "clamp(1.6rem, 3vw, 2.25rem)" }}
+							>
+								{event.name}
+							</h1>
 							{event.isDemo ? <Badge tone="accent">Demo Event</Badge> : null}
 						</div>
-						<h1
-							className="font-display font-bold leading-[1.08] tracking-tight text-ink"
-							style={{ fontSize: "clamp(1.6rem, 3vw, 2.25rem)" }}
-						>
-							{event.name}
-						</h1>
 						{event.description ? (
 							<p className="mt-1.5 line-clamp-2 max-w-2xl text-sm leading-relaxed text-muted">
 								{event.description}

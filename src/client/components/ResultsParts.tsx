@@ -92,7 +92,7 @@ export function ResultsKpis({ ratings }: { ratings: import("../../core/types").R
 		<dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
 			{tiles.map((t) => (
 				<div key={t.label} className="rounded-lg border border-line bg-surface px-3 py-2">
-					<dt className="text-[10px] font-semibold uppercase tracking-[0.1em] text-faint">{t.label}</dt>
+					<dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-faint">{t.label}</dt>
 					<dd className="mt-0.5 font-mono text-lg font-semibold leading-tight tabular-nums text-ink">
 						{t.value}
 						{t.hint ? <span className="ml-1 text-xs font-normal text-faint">{t.hint}</span> : null}

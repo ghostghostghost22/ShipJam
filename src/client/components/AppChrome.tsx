@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import type { EventDetail, SystemStatus, UserRole } from "../../core/api";
 import type { EventPhase } from "../../core/types";
 import type { Tone } from "../lib/uiTypes";
-import { Button, cx } from "./Ui";
+import { Button, cx, FOCUS_RING } from "./Ui";
 
 export const PHASE_META: Record<EventPhase, { label: string; tone: Tone }> = {
 	registration: { label: "Registration", tone: "info" },
@@ -24,9 +24,6 @@ const ROLE_OPTIONS: Array<{ role: UserRole; label: string }> = [
 	{ role: "judge", label: "Judge" },
 	{ role: "organizer", label: "Organizer" },
 ];
-
-const FOCUS =
-	"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]";
 
 export function LogoMark() {
 	return (
@@ -88,80 +85,83 @@ export function DemoSandboxBar(props: DemoSandboxBarProps) {
 
 	return (
 		<div className="sj-no-print border-b border-accent/20 bg-accent-soft">
-			<div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2 text-xs sm:px-6">
-				<div className="flex min-w-0 flex-1 basis-52 items-center gap-2">
+			<div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-2 text-xs sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-2 sm:px-6">
+				<div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 sm:flex-1 sm:basis-52">
 					<FlaskConical size={14} aria-hidden="true" className="shrink-0 text-accent" />
 					<span className="font-semibold text-ink">{demoLabel}</span>
-					<span className="truncate text-muted">· {demoNote}</span>
+					{/* Wrap to its own line on narrow screens instead of truncating the note. */}
+					<span className="min-w-0 basis-full text-muted sm:basis-auto">{demoNote}</span>
 				</div>
 
-				{canSwitchRole ? (
-					<fieldset className="m-0 flex min-w-0 items-center rounded-lg border border-line-strong/70 bg-surface/80 p-0.5">
-						<legend className="sr-only">Demo role switcher</legend>
-						{ROLE_OPTIONS.map((opt) => {
-							const active = activeRole === opt.role;
-							return (
-								<button
-									key={opt.role}
-									type="button"
-									aria-pressed={active}
-									disabled={switchingRole || resetting}
-									onClick={() => {
-										if (!active) onSwitchRole(opt.role);
-									}}
-									className={cx(
-										"rounded-md px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-60",
-										FOCUS,
-										active
-											? "bg-accent text-accent-ink shadow-sm"
-											: "text-muted hover:bg-subtle hover:text-ink",
-									)}
-								>
-									{opt.label}
-								</button>
-							);
-						})}
-					</fieldset>
-				) : null}
+				<div className="flex flex-wrap items-center gap-2">
+					{canSwitchRole ? (
+						<fieldset className="m-0 flex min-w-0 items-center rounded-lg border border-line-strong/70 bg-surface/80 p-0.5">
+							<legend className="sr-only">Demo role switcher</legend>
+							{ROLE_OPTIONS.map((opt) => {
+								const active = activeRole === opt.role;
+								return (
+									<button
+										key={opt.role}
+										type="button"
+										aria-pressed={active}
+										disabled={switchingRole || resetting}
+										onClick={() => {
+											if (!active) onSwitchRole(opt.role);
+										}}
+										className={cx(
+											"rounded-md px-2 py-1 text-xs font-medium transition-colors disabled:opacity-60 sm:px-2.5",
+											FOCUS_RING,
+											active
+												? "bg-accent text-accent-ink shadow-sm"
+												: "text-muted hover:bg-subtle hover:text-ink",
+										)}
+									>
+										{opt.label}
+									</button>
+								);
+							})}
+						</fieldset>
+					) : null}
 
-				{canReset ? (
-					confirmReset ? (
-						<div className="flex items-center gap-1.5">
-							<span className="text-ink">Reset demo data?</span>
-							<Button
-								size="sm"
-								variant="danger"
-								disabled={resetting}
-								onClick={() => {
-									setConfirmReset(false);
-									onResetDemo();
-								}}
-							>
-								<Check size={13} aria-hidden="true" />
-								{resetting ? "Resetting…" : "Yes, reset"}
-							</Button>
+					{canReset ? (
+						confirmReset ? (
+							<div className="flex flex-wrap items-center gap-1.5">
+								<span className="text-ink">Reset demo data?</span>
+								<Button
+									size="sm"
+									variant="danger"
+									disabled={resetting}
+									onClick={() => {
+										setConfirmReset(false);
+										onResetDemo();
+									}}
+								>
+									<Check size={13} aria-hidden="true" />
+									{resetting ? "Resetting…" : "Yes, reset"}
+								</Button>
+								<Button
+									size="sm"
+									variant="ghost"
+									disabled={resetting}
+									onClick={() => setConfirmReset(false)}
+								>
+									<X size={13} aria-hidden="true" />
+									Cancel
+								</Button>
+							</div>
+						) : (
 							<Button
 								size="sm"
 								variant="ghost"
-								disabled={resetting}
-								onClick={() => setConfirmReset(false)}
+								disabled={resetting || switchingRole}
+								onClick={() => setConfirmReset(true)}
 							>
-								<X size={13} aria-hidden="true" />
-								Cancel
+								<RotateCcw size={13} aria-hidden="true" />
+								Reset demo
 							</Button>
-						</div>
-					) : (
-						<Button
-							size="sm"
-							variant="ghost"
-							disabled={resetting || switchingRole}
-							onClick={() => setConfirmReset(true)}
-						>
-							<RotateCcw size={13} aria-hidden="true" />
-							Reset demo
-						</Button>
-					)
-				) : null}
+						)
+					) : null}
+				</div>
 			</div>
 		</div>
 	);

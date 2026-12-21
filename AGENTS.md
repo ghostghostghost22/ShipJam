@@ -58,14 +58,15 @@ Integration failures never throw into the request path: Resend/Discord return `{
 - Anti-anchoring: rankings and audience standings are organizer-only until `resultsPublic` or phase `published` (judges included); judges see only their own votes; COI tags / judge emails are organizer-only (a team sees only its own project's `coiTags`).
 - Formula-safe CSV (`= + - @` neutralized) and Markdown cell escaping.
 - R2 keys must match `^events/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+\.(png|jpg|webp)$`; served with `Content-Security-Policy: sandbox; default-src 'none'` and `nosniff`.
-- Design: every colour comes from semantic CSS variables in `src/client/styles/index.css` (exposed as Tailwind utilities via `@theme inline`). Light **and** Dark must meet WCAG AA (4.5:1). Only fixed colours: QR plate `#FFFFFF` / modules `#111210`, and the print "paper world". No purple/indigo gradients. `focus-visible` ring is 2px `var(--accent)`.
+- Design: every colour comes from semantic CSS variables in `src/client/styles/index.css` (exposed as Tailwind utilities via `@theme inline`). Light **and** Dark must meet WCAG AA (4.5:1). Only fixed colours: QR plate `#FFFFFF` / modules `#111210`, and the print "paper world". No purple/indigo gradients. `focus-visible` ring is 2px `var(--accent)` (shared `FOCUS_RING` from `Ui.tsx`).
+- Typography: no uppercase mono "eyebrow" kicker above page headings — the H1 + SubNav already name the page; context belongs in badges/meta beside the H1. Micro-labels (KPI tiles, stat labels, table stripes) stay at 11px minimum with tracking ≤ 0.08em; 10px is reserved for print paper kickers, `<kbd>` keys and step numerals. The Space Grotesk / Inter / JetBrains Mono stack and procedural cover art are deliberate product identity (not slop to swap).
 - Data honesty: KPI tiles and counts come only from bundle data; every button performs a real action; no stub UI, no fabricated metrics.
 
 ## Workflow
 
 - Work in one phase at a time; finish and verify before starting the next. Never weaken tests to make them pass — update expectations deliberately when behaviour changes on purpose.
 - Keep `AGENTS.md` updated when decisions are made. Keep this file free of personal paths, secrets, and database IDs.
-- Skills in `.agents/skills/` (invoke with `$name`): `attach-d1`, `customize-event`, `audit-judging`. Skill folders are lowercase-hyphenated; `name` in frontmatter equals the folder name.
+- Skills in `.agents/skills/` (invoke with `$name`): `attach-d1`, `customize-event`, `audit-judging`, `design-slop` (vendored MIT skill from `wpgaurav/design-slop`, for auditing UI for generic AI-design patterns), `frontend-design` (vendored Apache-2.0 skill from `anthropics/skills`, for distinctive visual direction when building or reshaping UI), `design-slop-cop` (vendored MIT CLI from `AdrianKrebs/design-slop-cop`; scores a live URL against 14 patterns via headless Chromium — needs a one-time `npm install` inside the skill folder before first use). This repo's semantic-token and accessibility rules still take priority over all of them. Skill folders are lowercase-hyphenated; `name` in frontmatter equals the folder name.
 - Template manifest: `freecode.jsonc` follows the live spec at `https://freecode.sh/docs/github-import`. After approval, uncomment the `Use on freecode` badge in `README.md`.
 - Media: `node scripts/capture-media.mjs` (build first; reuses or starts `wrangler dev` on `127.0.0.1:8787`, fails on any console error, prints exact dimensions + KB).
 

@@ -118,9 +118,6 @@ export function OrganizerPage(props: OrganizerPageProps) {
 	return (
 		<div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-5 sm:px-6 sm:py-7">
 			<header className="flex flex-col gap-1">
-				<p className="font-mono text-[11px] uppercase tracking-[0.14em] text-faint">
-					Organizer console
-				</p>
 				<div className="flex flex-wrap items-center gap-2">
 					<h1 className="font-display text-2xl font-bold tracking-tight text-ink">
 						Organizer Command Center
