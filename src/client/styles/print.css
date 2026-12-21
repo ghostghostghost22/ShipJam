@@ -1,0 +1,157 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   Print Center stylesheet.
+   1. `.sj-paper*` — the "paper world": white sheets with dark ink that look
+      identical on screen in light AND dark mode (WYSIWYG preview).
+   2. `@media print` — hides `.sj-no-print` chrome (demo bar, sticky header +
+      sub-nav, footer, toasts), forces white background + `#111210` ink by
+      overriding the semantic tokens, and defines page-break helpers.
+   Unlayered rules intentionally outrank Tailwind's layered utilities.
+   ────────────────────────────────────────────────────────────────────────── */
+
+.sj-paper {
+	--paper: #ffffff;
+	--paper-ink: #111210;
+	--paper-muted: #55524c;
+	--paper-faint: #77736a;
+	--paper-line: #d3cec2;
+	--paper-soft: #f3f1ec;
+	--paper-accent: #c23a1b;
+	--paper-good: #146c43;
+	background-color: var(--paper);
+	color: var(--paper-ink);
+	border-color: var(--paper-line);
+}
+
+.sj-paper-muted {
+	color: var(--paper-muted);
+}
+
+.sj-paper-faint {
+	color: var(--paper-faint);
+}
+
+.sj-paper-accent {
+	color: var(--paper-accent);
+}
+
+.sj-paper-good {
+	color: var(--paper-good);
+}
+
+.sj-paper-soft {
+	background-color: var(--paper-soft);
+}
+
+.sj-paper-line {
+	border-color: var(--paper-line);
+}
+
+.sj-paper-fold {
+	border-top: 1px dashed var(--paper-line);
+}
+
+.sj-paper-kicker {
+	font-family: var(--font-mono), ui-monospace, monospace;
+	text-transform: uppercase;
+	letter-spacing: 0.14em;
+	color: var(--paper-muted);
+}
+
+.sj-paper-qr {
+	background-color: #ffffff;
+	border: 1px solid var(--paper-line);
+}
+
+@media print {
+	@page {
+		margin: 10mm;
+	}
+
+	/* Chrome never prints. */
+	.sj-no-print {
+		display: none;
+	}
+
+	/* White paper + dark ink regardless of the active dark-mode theme. */
+	html,
+	body {
+		background: #ffffff;
+		color: #111210;
+	}
+
+	html:root,
+	html[data-theme="light"],
+	html[data-theme="dark"] {
+		color-scheme: light;
+		--bg: #ffffff;
+		--surface: #ffffff;
+		--surface-subtle: #f3f1ec;
+		--border: #c9c4b8;
+		--border-strong: #9c968a;
+		--text: #111210;
+		--text-muted: #3f3d38;
+		--text-faint: #5b5852;
+		--accent: #c23a1b;
+		--accent-hover: #c23a1b;
+		--accent-soft: #fbece7;
+		--accent-ink: #ffffff;
+		--ok: #146c43;
+		--ok-soft: #e6f4ec;
+		--warn: #8a5406;
+		--warn-soft: #fbf2df;
+		--alert: #a1251b;
+		--alert-soft: #fdeceb;
+		--info: #1a4f78;
+		--info-soft: #e8f1f8;
+	}
+
+	/* Reset shell spacing so the sheets own the page. */
+	main {
+		padding: 0;
+		margin: 0;
+		max-width: none;
+	}
+
+	.sj-print-root {
+		margin: 0;
+		padding: 0;
+		max-width: none;
+		width: 100%;
+	}
+
+	.sj-print-root * {
+		box-shadow: none;
+	}
+
+	.sj-print-root,
+	.sj-print-root * {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+
+	/* Sheets lose their screen-preview frame; the printer supplies the paper. */
+	.sj-print-root .sj-print-sheet {
+		border-color: transparent;
+		border-radius: 0;
+	}
+
+	/* QR codes must never split from their tent card. */
+	.sj-print-card {
+		break-inside: avoid;
+		page-break-inside: avoid;
+	}
+
+	.sj-print-page {
+		break-after: page;
+		page-break-after: always;
+	}
+
+	.sj-print-page:last-child {
+		break-after: auto;
+		page-break-after: auto;
+	}
+
+	.sj-print-tents {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}

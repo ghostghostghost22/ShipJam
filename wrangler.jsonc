@@ -1,0 +1,27 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "shipjam",
+	"main": "src/worker/index.ts",
+	"compatibility_date": "2026-12-20",
+	"compatibility_flags": ["nodejs_compat"],
+	"assets": {
+		"directory": "./dist/client",
+		"binding": "ASSETS",
+		"not_found_handling": "single-page-application",
+		// Every request enters the Worker first so HTML documents (including SPA
+		// deep links and the not-found fallback) receive the strict CSP. Non-API
+		// requests are passed straight through to ASSETS with headers untouched.
+		"run_worker_first": true
+	}
+	// D1 is intentionally NOT enabled here so FreeCode Preview / `wrangler deploy --dry-run`
+	// stays green without an account or database ID. The Worker runs in Demo Mode when DB is
+	// unbound and auto-bootstraps schema + seed as soon as a D1 database is attached.
+	// To enable D1, uncomment and fill in database_id from `wrangler d1 create shipjam`:
+	// "d1_databases": [
+	//   { "binding": "DB", "database_name": "shipjam", "database_id": "<from wrangler d1 create>", "migrations_dir": "migrations" }
+	// ],
+	// Optional integrations (secrets live in .dev.vars / Worker secrets only):
+	// "r2_buckets": [
+	//   { "binding": "UPLOADS", "bucket_name": "shipjam-uploads" }
+	// ]
+}

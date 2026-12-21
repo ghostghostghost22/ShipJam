@@ -1,0 +1,99 @@
+{
+	// ShipJam template manifest — schema: https://freecode.sh/docs/github-import
+	// Images live in media/ and are regenerated with `node scripts/capture-media.mjs` after a build.
+	"workspace": {
+		"runtime": "worker"
+	},
+	"template": {
+		"slug": "shipjam",
+		"title": "ShipJam",
+		"kind": "Hackathon & demo-day platform",
+		"description": "Run a hackathon or demo day with a live expo gallery, COI-safe pairwise judging, 95% confidence-interval leaderboards, a Monte Carlo Sim Lab, an interactive floor map, and printable QR table tents and certificates.",
+		// "homepage": "https://<your-project>.freecode.page",
+		// ^ Uncomment and set the live URL after publishing the `.freecode.page` demo.
+		"cover": {
+			"path": "media/catalog-cover.png",
+			"caption": "ShipJam hackathon and demo-day platform"
+		},
+		"screenshots": [
+			{
+				"path": "media/expo-light.png",
+				"darkPath": "media/expo-dark.png",
+				"caption": "Expo gallery with search, track filters, bookmarks and live KPIs",
+				"dimensions": { "width": 1600, "height": 900 }
+			},
+			{
+				"path": "media/results-light.png",
+				"darkPath": "media/results-dark.png",
+				"caption": "Results with Bradley-Terry Elo ratings and 95% confidence intervals",
+				"dimensions": { "width": 1600, "height": 900 }
+			},
+			{
+				"path": "media/simlab-light.png",
+				"darkPath": "media/simlab-dark.png",
+				"caption": "Sim Lab: Monte Carlo comparison of pairwise judging vs 1-5 star averages",
+				"dimensions": { "width": 1600, "height": 900 }
+			},
+			{
+				"path": "media/floormap-light.png",
+				"darkPath": "media/floormap-dark.png",
+				"caption": "Interactive expo floor map with table pins and a project inspector",
+				"dimensions": { "width": 1600, "height": 900 }
+			}
+		],
+		"overview": {
+			"about": "ShipJam is an open-source hackathon and demo-day platform that runs the whole event from one Cloudflare Worker. A React 19 and TypeScript single-page app talks to a Hono API with D1 persistence and a pure-TypeScript Bradley-Terry engine that ranks projects from head-to-head comparisons instead of raw star averages. It works immediately in a browser-only Demo Mode with no database or API keys, then switches to persistent D1 when you attach one. It suits student clubs, hackathons, capstone demo days and pitch nights that want fairer judging, live expo galleries, audience voting and printable awards without stitching together several tools.",
+			"useCases": [
+				"Student clubs and societies running a 24-48 hour hackathon with judging, a public expo and audience choice",
+				"Capstone, thesis or studio demo days that need a published project gallery and printable table tents",
+				"Pitch nights and innovation showcases that want ranked awards backed by confidence intervals",
+				"Organizers who must keep judges from seeing live standings or scoring their own teammates' projects",
+				"Community events that want a zero-setup preview before committing to a Cloudflare account"
+			],
+			"includes": [
+				"Bradley-Terry rankings with 95% confidence intervals, locked-rank detection and a head-to-head matrix",
+				"Conflict-of-interest-safe matchmaking that balances exposure and enforces per-judge vote budgets",
+				"Judge Arena with keyboard shortcuts, tie, skip, COI recusal, undo and private notes",
+				"Monte Carlo Sim Lab comparing pairwise judging with raw 1-5 star averages on the same vote budget",
+				"Interactive SVG floor map with track aisles, table pins and organizer drag-to-place editing",
+				"QR table tents, award certificates, audience voting, organizer diagnostics and an audit log",
+				"Demo Mode that runs entirely in the browser and switches to Cloudflare D1 persistence when attached",
+				"Light and dark themes, self-hosted fonts, strict CSP, 333 unit, Worker, client and manifest tests and 11 Playwright E2E tests"
+			]
+		},
+		"faq": [
+			{
+				"question": "Does ShipJam work immediately without a database or API keys?",
+				"answer": "Yes. With no D1 binding attached the app runs in Demo Mode: the full seeded Northstar Hack 2026 event lives in your browser session, so you can try every role, page and export with zero setup. Attach one Cloudflare D1 database when you want changes to persist for everyone."
+			},
+			{
+				"question": "How do I switch from Demo Mode to Cloudflare D1?",
+				"answer": "Create a D1 database with wrangler d1 create shipjam, then add its database_id to the d1_databases block in wrangler.jsonc with the binding name DB and migrations_dir migrations. On the first request the Worker creates the schema and seeds the demo event automatically, and the app switches to D1 as soon as the binding exists."
+			},
+			{
+				"question": "Why pairwise judging instead of 1-5 star scores?",
+				"answer": "Harsh and generous graders use star scales differently, so raw averages mix project quality with whoever happened to review it. ShipJam asks judges to pick the better of two projects, fits a Bradley-Terry model with an L2 prior, and reports 95% confidence intervals so close calls are shown as close rather than overstated."
+			},
+			{
+				"question": "Can judges see live rankings or judge their friends' projects?",
+				"answer": "No. While judging is open, rankings and audience standings are hidden from public, team and judge viewers; only organizers can preview them. Judges only see their own votes, and the matcher never pairs a judge with a project that matches their conflict-of-interest tags or excluded list, or with their own team's project."
+			},
+			{
+				"question": "How do live updates work without Durable Objects or WebSockets?",
+				"answer": "All event data is fetched as one bundle with an ETag. Open pages poll conditionally every 5 seconds while visible, slower when the tab is hidden and with backoff on errors, and the server answers 304 Not Modified when nothing changed. The whole template therefore stays within one Worker and one D1 database."
+			},
+			{
+				"question": "Are Resend, Discord or Cloudflare R2 required?",
+				"answer": "No. Invite email, Discord phase announcements and project image uploads are optional extras that switch on only when you set RESEND_API_KEY, DISCORD_WEBHOOK_URL or the UPLOADS R2 binding. Invite links and QR codes work without email, and all three features degrade quietly when unconfigured."
+			},
+			{
+				"question": "Can I change the tracks, branding, projects and floor map?",
+				"answer": "Yes. Every colour is a semantic token in src/client/styles/index.css with separate light and dark palettes; tracks, projects, judges, table positions and floor zones come from src/seed/northstar2026.ts; and the page title and description live in src/client/index.html. The bundled customize-event skill walks an agent through keeping contrast and floor coordinates valid."
+			},
+			{
+				"question": "How do I run the tests and verify exports and security locally?",
+				"answer": "Run npm run typecheck, npm run lint, npm test and npm run build; npm run test:e2e runs the Playwright and axe scenarios after a build, and npm run dry-run checks the deploy bundle. CSV exports neutralize spreadsheet formulas, and the Worker tests cover CSRF, CSP, rate limits, RBAC and upload magic-byte checks."
+			}
+		]
+	}
+}
